@@ -21,7 +21,7 @@ Emacs can connect to an agent through ACP, and the agent can call zigate. The ag
 
 1. **v0.1** Native protocol forwarding, streaming, manual channel selection and cancellation.
 2. **v0.2** Common protocol conversions, session affinity, failover and SQLite metering.
-3. **v0.3** Gemini, cost-aware routing, circuit breakers and a local dashboard.
+3. **v0.3** Expand protocol and provider support, including Gemini. Add cost-aware routing, circuit breaking and a local dashboard across configured model channels.
 4. **v1.0** Protocol compatibility, cross-platform validation, stream stability and performance tests.
 
 ## License
