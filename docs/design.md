@@ -1,5 +1,7 @@
 # zigate · 个人大模型网关技术设计
 
+[English design](design.en.md) · [中文 README](../README.zh-CN.md)
+
 评审稿 0.1 · 2026-12-24 · [qiandu2006/zigate](https://github.com/qiandu2006/zigate) · 建议入库路径 docs/design.md
 
 **让一个 Agent 在同一会话内切换模型，切回时优先复用原渠道和凭证。每次调用都能查到选择依据、用量、费用和失败位置。**
@@ -25,7 +27,7 @@ Emacs 通过 ACP（Agent Client Protocol）连接一个 Agent。用户用模型 
 - Agent 负责 ACP、历史消息、上下文压缩、MCP、工具审批与执行。网关只转发工具定义、调用和结果。
 - 单用户、单进程、默认仅监听 127.0.0.1。Zig 0.17.1，JSON 配置，内嵌 SQLite 和静态管理页。首轮验证 Linux x86_64，随后验证 macOS arm64。
 - 首版使用 API Key。个人订阅只有在确认存在适用于该用途的官方授权方式后才单独设计。无多租户、集群、向量库、完整响应缓存或语义缓存。
-- 许可拟采用 [MIT + NO CLAUDE 1.0](https://github.com/the-shop/mitnc/blob/main/LICENSE)，标识为 `LicenseRef-MITNC-1.0`。原文第 2 节排除 Anthropic 等主体，发行时保留许可通知及限制。兼容 Messages 线协议不需要把项目源码、文档或测试集交给受排除方。适配器采用本地模拟服务和合成测试数据。本稿不附正式 LICENSE，发布前核对许可版本及署名。
+- 许可拟采用 [MIT + NO CLAUDE 1.0](https://github.com/the-shop/mitnc/blob/main/LICENSE)，标识为 `LicenseRef-MITNC-1.0`。原文第 2 节排除 Anthropic 等主体，发行时保留许可通知及限制。兼容 Messages 线协议不需要把项目源码、文档或测试集交给受排除方。适配器采用本地模拟服务和合成测试数据。项目根目录收录完整的 [MITNC-1.0 许可](../LICENSE)。
 
 ## 2. 架构与请求生命周期
 
